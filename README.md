@@ -28,6 +28,13 @@ Fees are for this test configuration and exclude the separate funding, attachmen
 
 Key rotation is separately authorized by the current LMS key and clears pending approvals. The archived historical dry-runs check duplicate submission, consumed approvals, changed digests, expiry, pre-rotation signatures after rotation, and attempts to invoke authorization without a GA context.
 
+## Command-line wallet
+
+The Windows testnet CLI accepts a recipient and amount, quotes an upper fee bound before signing, and saves the signed operation locally. It can resume after the approval is mined without signing again. The key store tracks remaining LMS signing positions and reserves the last two for rotation. See the [wallet commands and recovery limits](prototype/REPRODUCE.md#use-the-testnet-wallet).
+
+- A separate [fee trial](prototype/low-fee-meta-receipt.json) sent 0.001 AE for a combined **0.02041866 testnet AE**: 0.01096680 AE in transaction fees and 0.00945186 AE in execution gas. The [approval](prototype/low-fee-approve-receipt.json) and [recipient balance](prototype/balance-low-fee.json) are archived. This was about one-third cheaper than the original runs, not a fee floor or mainnet quote.
+- The CLI run confirmed a [user-specified 0.0013 AE transfer](https://testnet.aeternity.io/v3/transactions/th_2L1oJ7YyQzVuF3r4zJCRdu6eqrjKRFfme6prHH9RysMzdtLbw7) after restarting between [approval](https://testnet.aeternity.io/v3/transactions/th_jAfw4cmHDFxzyh9G7eRyVzigW54XuKqY76PAXSs5sv6yMvPwJ) and transfer, and a [second key rotation](https://testnet.aeternity.io/v3/transactions/th_TQYaKhHoCtZbXRnmGRcbEwTofD5oeFEgxPoqCsuX1bjhdzy4q) at the same GA address. Retrying an expired transfer is implemented but has not been tested end to end on testnet.
+
 ## Code and reproduction
 
 - [`LmsSpendGA.aes`](prototype/LmsSpendGA.aes): testnet two-transaction implementation.
