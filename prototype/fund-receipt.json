@@ -1,0 +1,22 @@
+{
+  "transaction": {
+    "block_hash": "mh_2SUHidzzGc9KJELGxLb2JYNXndm8fEPrEzJzRCvu87QG4gqoA5",
+    "block_height": 1323544,
+    "encoded_tx": "tx_+KQLAfhCuEDSTzOM/uiov7EAJbkJFWnDnyUZ704BoVqh8jB6oyvtRnoOdiGrmX0E3mMJMH+7UhSEqZUfi2/D5YcgjO1L9wMBuFz4WgwBoQGBLdyQNWdYs4Op44+ufY+/tdp+taMR2qUAMpFPN1WeTKEBb2NI/akg+HI0+USXM4fIRupuIkuAj72/7blAkBVyPTeIBvBbWdOyAACHA41+pMaAAAABgGFFeAw=",
+    "hash": "th_2C4cgQWDmM4Y8mfQYwiVm8CBqegaznuAWHgwNiyfbjhjbAaojb",
+    "signatures": [
+      "sg_UWqdJrMKfG572GfskvqQExkaf6hhiBgevWEBLDiHbiAmy4Zi8GN4JF6HacVwiS2jtr4w2oMQS9tFJkGExhHmYEQrAPMhA"
+    ],
+    "tx": {
+      "amount": 500000000000000000,
+      "fee": 1000000000000000,
+      "nonce": 1,
+      "payload": "ba_Xfbg4g==",
+      "recipient_id": "ak_r4Ff2UzPr2qSnywTdyctf5Qdu6w7qHQbN71kLJfzeKSMFjsee",
+      "sender_id": "ak_yti4UCDGnBcgPy2gs5uZ15PLMHb1vHYSUGb11zcGiTBgnjV7n",
+      "type": "SpendTx",
+      "version": 1
+    }
+  },
+  "info": null
+}

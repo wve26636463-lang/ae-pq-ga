@@ -1,0 +1,9 @@
+{
+  "auth_fun": "authorize",
+  "balance": 477720100000000000,
+  "contract_id": "ct_YJp2R9mLjDALfonvu7h69TLGw3SBmJX3EzxosSgZ3y1Xeev4v",
+  "id": "ak_r4Ff2UzPr2qSnywTdyctf5Qdu6w7qHQbN71kLJfzeKSMFjsee",
+  "kind": "generalized",
+  "nonce": 1,
+  "payable": true
+}

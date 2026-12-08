@@ -1,0 +1,48 @@
+[
+  {
+    "label": "duplicate",
+    "top": "mh_2tGbEyxqh6NehownRPPeRuALkjhzXZBZ9eFzAbUve5GYSo7vrF",
+    "type": "revert",
+    "value": "pending"
+  },
+  {
+    "label": "consumed",
+    "top": "mh_299thx7anx4MRGvMLWTXR6QiKrrDGB1WcFTwmkjLL4Np7Pgj7j",
+    "type": "revert",
+    "value": "signature"
+  },
+  {
+    "label": "modified digest",
+    "top": "mh_23rMpw1FCkzxCp9Ng5cXBWHktzhFQheUHNRxZf1WShNKGedis1",
+    "type": "revert",
+    "value": "signature"
+  },
+  {
+    "label": "expired",
+    "top": "mh_23rMpw1FCkzxCp9Ng5cXBWHktzhFQheUHNRxZf1WShNKGedis1",
+    "type": "revert",
+    "value": "expiry"
+  },
+  {
+    "label": "old approval after rotation",
+    "top": "mh_2HyuCxVraxZRkk718fZSG8TS98QqrTJjNVNoAvgWn9wAfzeZg2",
+    "type": "revert",
+    "value": "signature"
+  },
+  {
+    "label": "ordinary authorize",
+    "top": "mh_25UQUQb181ecbMnmgpuXR3aNgT8kryz2qsA3Ci6Q1YRcCDmYUd",
+    "type": "revert",
+    "value": "Incomplete patterns"
+  },
+  {
+    "label": "final policy",
+    "top": "mh_25UQUQb181ecbMnmgpuXR3aNgT8kryz2qsA3Ci6Q1YRcCDmYUd",
+    "type": "ok",
+    "value": [
+      "1",
+      "2",
+      null
+    ]
+  }
+]

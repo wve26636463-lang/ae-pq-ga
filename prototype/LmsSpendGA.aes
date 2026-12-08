@@ -1,0 +1,100 @@
+include "String.aes"
+
+contract LmsSpendGA =
+  record state = { owner : address, ident : bytes(16), root : bytes(32), width : int,
+                   epoch : int, seq : int, pending : option(bytes(32) * int) }
+
+  entrypoint init(owner : address, ident : bytes(16), root : bytes(32), width : int) =
+    require(width == 2, "width")
+    { owner = owner, ident = ident, root = root, width = width, epoch = 0, seq = 1, pending = None }
+
+
+  function u(n : int, size : int) = Int.to_bytes(n, size)
+  function split(a : bytes(), size : int) =
+    let Some(parts) = Bytes.split_any(a, size)
+    parts
+
+  function checksum(n : int, count : int, w : int, mask : int, acc : int) =
+    if(count == 0) acc
+    else checksum(n >> w, count - 1, w, mask, acc + mask - (n band mask))
+
+  function chain(prefix : bytes(), j : int, limit : int, value : bytes()) : bytes() =
+    if(j == limit) value
+    else chain(prefix, j + 1, limit, Bytes.to_any_size(Crypto.sha256(Bytes.concat(Bytes.concat(prefix, u(j, 1)), value))))
+
+  // Split balanced ranges so slicing and concatenating never copy a growing
+  // signature-sized buffer once per coefficient.
+  function chains(prefix : bytes(), w : int, mask : int, digits : int,
+                  i : int, count : int, ys : bytes()) : bytes() =
+    if(count == 1)
+      chain(Bytes.concat(prefix, u(i, 2)), digits band mask, mask, ys)
+    else
+      let left_size = count / 2
+      let right_size = count - left_size
+      let (left, right) = split(ys, 32 * left_size)
+      let a = chains(prefix, w, mask, digits >> (right_size * w), i, left_size, left)
+      let b = chains(prefix, w, mask, digits, i + left_size, right_size, right)
+      Bytes.concat(a, b)
+
+  function climb(ident : bytes(16), node : int, value : bytes(32), path : bytes()) : bytes(32) =
+    if(node == 1) value
+    else
+      let (sibling, rest) = split(path, 32)
+      let pair = if((node band 1) == 0) Bytes.concat(value, sibling) else Bytes.concat(sibling, value)
+      let parent = node / 2
+      climb(ident, parent, Crypto.sha256(Bytes.concat(Bytes.concat(Bytes.concat(ident, u(parent, 4)), #8383), pair)), rest)
+
+  entrypoint verify(message : bytes(), sig : bytes()) =
+    let w = state.width
+    let mask = (1 << w) - 1
+    let p = if(w == 1) 265 else 133
+    require(Bytes.size(sig) == 44 + 32 * p + 160, "size")
+    let (q, s1) = split(sig, 4)
+    let (ots, s2) = split(s1, 4)
+    let (salt, s3) = split(s2, 32)
+    let (ys, s4) = split(s3, 32 * p)
+    let (tree_type, path) = split(s4, 4)
+    let index = Bytes.to_int(q)
+    require(index < 32 && Bytes.to_int(ots) == w && Bytes.to_int(tree_type) == 5, "type")
+    let prefix = Bytes.concat(state.ident, q)
+    let digest = Bytes.to_int(Crypto.sha256(Bytes.concat(Bytes.concat(Bytes.concat(prefix, #8181), salt), message)))
+    let csbits = p * w - 256
+    let digits = (digest << csbits) bor checksum(digest, 256 / w, w, mask, 0)
+    let ends = Bytes.concat(Bytes.concat(prefix, #8080), chains(prefix, w, mask, digits, 0, p, ys))
+    let leaf = index + 32
+    let value = Crypto.sha256(Bytes.concat(Bytes.concat(Bytes.concat(state.ident, u(leaf, 4)), #8282), Crypto.sha256(ends)))
+    climb(state.ident, leaf, value, path) == state.root
+
+  function domain(tag : bytes(1)) =
+    let net = String.to_bytes(Chain.network_id)
+    let prefix = Bytes.concat(Bytes.concat(#41452d4c4d5301, tag), Bytes.concat(u(Bytes.size(net), 2), net))
+    Bytes.concat(Bytes.concat(prefix, Address.to_bytes(state.owner)), Bytes.concat(u(state.epoch, 8), u(state.seq, 8)))
+
+  entrypoint policy() = (state.epoch, state.seq, state.pending)
+
+  stateful entrypoint approve_spend(digest : bytes(32), expiry : int, sig : bytes()) =
+    require(expiry >= Chain.block_height && expiry < 18446744073709551616, "expiry")
+    switch(state.pending)
+      Some((_, old_expiry)) => require(old_expiry < Chain.block_height, "pending")
+      None => ()
+    let message = Bytes.concat(Bytes.concat(domain(#03), digest), u(expiry, 8))
+    require(verify(message, sig), "signature")
+    put(state{pending = Some((digest, expiry))})
+
+  stateful entrypoint authorize(epoch : int, seq : int) =
+    let Some(tx) = Auth.tx
+    let Some(digest) = Auth.tx_hash
+    require(tx.actor == state.owner && state.seq < 18446744073709551615, "context")
+    switch(tx.tx)
+      Chain.SpendTx(_, _, _) =>
+        let Some((approved, expiry)) = state.pending
+        require(epoch == state.epoch && seq == state.seq && approved == digest && Chain.block_height =< expiry, "approval")
+        put(state{seq = state.seq + 1, pending = None})
+        true
+      _ => false
+
+  stateful entrypoint rotate(ident : bytes(16), root : bytes(32), sig : bytes()) =
+    require(state.epoch < 18446744073709551615, "epoch")
+    require(verify(Bytes.concat(Bytes.concat(domain(#02), ident), root), sig), "signature")
+    put(state{ident = ident, root = root, epoch = state.epoch + 1, seq = 1, pending = None})
+
