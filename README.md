@@ -1,6 +1,6 @@
 # AE Post-Quantum GA
 
-A pure Sophia prototype for post-quantum authorization of native æternity transfers. It uses SHA-256 LMS/LM-OTS W2 ([RFC 8554](https://www.rfc-editor.org/rfc/rfc8554.html)) and runs on the existing public testnet (`ae_uat`) without adding any FATE instructions or upgrading nodes.
+A pure Sophia prototype for post-quantum authorization of native æternity transfers. It uses SHA-256 LMS/LM-OTS W2 ([RFC 8554](https://www.rfc-editor.org/rfc/rfc8554.html)) and runs on the existing ae_uat public testnet without adding any FATE instructions or upgrading nodes.
 
 ## Public testnet milestone
 
