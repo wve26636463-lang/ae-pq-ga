@@ -1,0 +1,44 @@
+{
+  "transaction": {
+    "block_hash": "mh_rMXXB1xCk9UT5jcT3F3KGbLcPdzvoBswSo8ZagD9dWoM1qxNg",
+    "block_height": 1323713,
+    "encoded_tx": "tx_+KsLAcC4pvikUQKhAW9jSP2pIPhyNPlElzOHyEbqbiJLgI+9v+25QJAVcj03iSsRbPJXCysCBAOHCCdKU8JwAIIu4IUG/COsALhi+GALAcC4W/hZDAGhAW9jSP2pIPhyNPlElzOHyEbqbiJLgI+9v+25QJAVcj03oQGuf/ASLoGKRuTBp+ppcxsFvgKIPFZvlWopD5vB2bC07YcDjX6kxoAAhwHK7lfA8AAAAIC9LPr6",
+    "hash": "th_2nr91HrNdUQixTBzjyhr1UoG5YNYdke5QrVTzD8chV66eshx2r",
+    "tx": {
+      "abi_version": 3,
+      "auth_data": "cb_KxFs8lcLKwIEDyzBhg==",
+      "fee": 2295000000000000,
+      "ga_id": "ak_r4Ff2UzPr2qSnywTdyctf5Qdu6w7qHQbN71kLJfzeKSMFjsee",
+      "gas": 12000,
+      "gas_price": 30000000000,
+      "tx": {
+        "signatures": [],
+        "tx": {
+          "amount": 1000000000000000,
+          "fee": 504600000000000,
+          "nonce": 0,
+          "payload": "ba_Xfbg4g==",
+          "recipient_id": "ak_2KrN14edqg3neYfpb9GqAr8GPXMQsykprV1ohhiVGAgLQM8g6w",
+          "sender_id": "ak_r4Ff2UzPr2qSnywTdyctf5Qdu6w7qHQbN71kLJfzeKSMFjsee",
+          "type": "SpendTx",
+          "version": 1
+        }
+      },
+      "type": "GAMetaTx",
+      "version": 2
+    }
+  },
+  "info": {
+    "ga_info": {
+      "caller_id": "ak_r4Ff2UzPr2qSnywTdyctf5Qdu6w7qHQbN71kLJfzeKSMFjsee",
+      "gas_price": 30000000000,
+      "gas_used": 8607,
+      "height": 1323713,
+      "inner_object": {
+        "tx_info": "spend_tx"
+      },
+      "return_type": "ok",
+      "return_value": "cb_/8CwV/U="
+    }
+  }
+}
