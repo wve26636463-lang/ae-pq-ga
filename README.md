@@ -1,34 +1,33 @@
 # AE Post-Quantum GA
 
-æternity（AE）通用账户的后量子签名研究。目标是在**不修改 PoW 主网协议**的前提下，验证 Sophia/FATE 能否在实际交易限制内，为新的 GA 账户验证标准后量子签名。
+Research on post-quantum signature verification for æternity Generalized Accounts (GA) in Sophia/FATE. The goal is to test whether a new GA can verify standardized post-quantum signatures within existing transaction limits, without changing the Proof-of-Work mainnet protocol.
 
-**当前状态：研究设计。** 尚无可用的授权合约，未编译或部署，也没有链上 Gas 数据。不是主网迁移指南；请勿为本项目转入真实资产。
+**Repository status:** This repository currently contains documentation. The first implementation and its acceptance-test evidence are not yet included here. This is not a mainnet migration guide. Do not send real funds to experimental accounts.
 
-## 为什么是 GA？
+## Why Generalized Accounts?
 
-GA 把账户余额和授权规则分开。资产仍属于 `ak_` 账户；节点调用绑定的合约判断这笔交易是否获得授权。Sophia 的 `Auth.tx_hash` 提供交易上下文，但具体签名消息的编码、nonce 和重放规则仍需要设计并实测。GA 是更换授权方式的入口，不代表 AE 或现有 GA 已经抗量子。
+A GA keeps funds in the `ak_` account and delegates authorization to an attached contract. Sophia exposes transaction context through `Auth.tx_hash`; the verifier must still bind authorization to the intended account, network, and transaction and enforce replay protection. GA provides a place to change the authorization rules; it does not, by itself, make an account post-quantum secure.
 
-以太坊的账户抽象可以提供设计参考，不能把 Solidity/EVM 合约直接编译成 Sophia。可以复用的是公开算法规范、测试向量和授权思路。验证者共识签名是另一层，不在本项目范围内。
+Ethereum account-abstraction work is a useful design reference. Solidity or EVM implementations cannot be compiled directly to Sophia. Standards, test vectors, and authorization patterns are reusable. Consensus signatures are outside this project's scope.
 
-## 首轮验证两条路线
+## Candidate algorithms
 
-| 候选算法 | 规范 | 公钥 / 签名 | 先测什么 |
+| Candidate | Standard | Raw public key / signature | Validation focus |
 | --- | --- | ---: | --- |
-| ML-DSA-44 | [NIST FIPS 204](https://csrc.nist.gov/pubs/fips/204/final) | 1,312 / 2,420 字节 | 规范要求的 SHAKE 与多项式运算在 FATE 中如何实现；测 Gas、交易字节数和验证时间。 |
-| SLH-DSA-SHA2-128s | [NIST FIPS 205](https://csrc.nist.gov/pubs/fips/205/final) | 32 / 7,856 字节 | 重复哈希与较长签名带来的 Gas、交易大小和延迟。 |
+| ML-DSA-44 | [NIST FIPS 204](https://csrc.nist.gov/pubs/fips/204/final) | 1,312 / 2,420 bytes | SHAKE and polynomial arithmetic in FATE; execution cost and encoded transaction size. |
+| SLH-DSA-SHA2-128s | [NIST FIPS 205](https://csrc.nist.gov/pubs/fips/205/final) | 32 / 7,856 bytes | Repeated hashing, signature size, verification time, and gas. |
 
-这些是标准里的原始长度，不等于 ABI 编码后的链上大小。先用纯 Sophia 测量；如果成本、交易大小或钱包能力不够，再评估是否需要 FATE 原生支持。增加原生指令是协议工作，不是独立部署合约能完成的。
+These sizes are before ABI encoding. Benchmark pure Sophia first. A native FATE implementation, if needed, would require protocol work.
 
-## 验收路线
+## Acceptance evidence to document
 
-- [ ] 固定节点、编译器和 SDK 版本；用 NIST 测试向量和独立参考实现核对编码及验证结果。
-- [ ] 在本地节点验证合约：合法签名通过，错误消息、错误公钥和不合规编码被拒绝；记录成功与拒绝路径的 Gas、交易字节数和耗时。
-- [ ] 用新建的测试账户完成 `GAAttachTx → GAMetaTx → 测试转账`，核对节点的实际结果。确认签名绑定账户、网络和内部交易，并验证同一笔授权不能被重复使用。
-- [ ] 验证密钥轮换：旧授权安全批准轮换，轮换后旧密钥不能再授权；记录备份与恢复方式。任何仍允许传统签名单独动用余额的备用路径，都不能宣称为抗量子保护。
-- [ ] 公布测试网交易哈希、构建版本、Gas 和限制；独立复核前不建议主网使用。
+- Pinned node, compiler, and SDK versions; standard test vectors and a reference verifier.
+- Valid signatures accepted, invalid messages or keys rejected, and malformed encodings rejected. Record gas, transaction size, and runtime.
+- Network and transaction identifiers for the GA attach and a successfully authorized test transfer. Document replay protection and what the test actually exercised.
+- Key rotation and recovery behavior, where supported. An independently sufficient classical-signature fallback prevents a claim of post-quantum account protection.
 
-## 已有账户的限制
+## Existing account limitations
 
-在 Core v7.3.0 的 Ceres 规则下，`GAAttachTx` 只能是普通账户的**第一笔发出交易**。发过交易的普通地址不能用这条路径原址改成 GA。已有 GA 也不能默认更换绑定合约；能否轮换密钥或切换验证器，取决于原授权合约是否提供相应且安全的机制。迁移新地址时，绑定在旧地址上的应用权益不保证随余额一并迁走。
+Under the Ceres rules in Core v7.3.0, `GAAttachTx` must be the first outgoing transaction from a basic account. A basic address that has already sent a transaction cannot convert in place through that route. An existing GA can rotate keys or switch verification methods only if its attached authorization logic safely supports it. When migrating to a new address, application-specific rights tied to the old address may not follow the funds.
 
-参考：[æternity GA 协议说明](https://docs.aeternity.com/developer-documentation/protocol/generalized_accounts/ga_explained) · [Core v7.3.0 绑定校验](https://github.com/aeternity/aeternity/blob/v7.3.0/apps/aega/src/aega_attach_tx.erl#L308-L314)
+References: [æternity GA documentation](https://docs.aeternity.com/developer-documentation/protocol/generalized_accounts/ga_explained) · [Core v7.3.0 attach check](https://github.com/aeternity/aeternity/blob/v7.3.0/apps/aega/src/aega_attach_tx.erl#L308-L314)
