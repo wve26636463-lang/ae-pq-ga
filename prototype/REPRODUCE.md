@@ -1,5 +1,7 @@
 # Reproduce the LMS prototype on æternity testnet
 
+For a first transfer using the checked-in build, start with the [Quickstart](../QUICKSTART.md). This guide covers rebuilding the contract, the original benchmark run, and wallet recovery.
+
 Use a fresh Windows copy containing only the public sources and build artifacts. Do not copy or reset a live `.testwallet` directory. The prototype reserves LMS signing positions in SQLite before signing and encrypts secrets with Windows DPAPI. Never publish the wallet database, call the key helper directly in a logged shell, or reuse a wallet snapshot. Use testnet funds only.
 
 The original run used Node 22, Python 3.11, Windows PowerShell 7, `pywin32`, `pyhsslms==2.0.0`, `@aeternity/aepp-sdk@15.0.1`, and `@aeternity/aepp-calldata@1.10.0`. OTP's `escript` must be on PATH to rebuild. The scripts expect the JavaScript packages in a sibling `rpt-arena` folder, and the Python LMS library in `tools-lib`. From the parent of a checkout named `ae-pq-ga`:

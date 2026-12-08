@@ -2,6 +2,8 @@
 
 A pure Sophia prototype for post-quantum authorization of native æternity transfers. It uses SHA-256 LMS/LM-OTS W2 ([RFC 8554](https://www.rfc-editor.org/rfc/rfc8554.html)) and runs on the existing ae_uat public testnet without adding any FATE instructions or upgrading nodes.
 
+**Try it:** [Windows testnet Quickstart](QUICKSTART.md). To check the result without installing anything, start with the public testnet receipts below.
+
 ## Public testnet milestone
 
 A new Generalized Account (GA) sent **0.001 AE**, rotated its LMS key, and sent **another 0.001 AE from the same address**. Both transfers were included at key-block height **1,323,544**. The recorded recipient balance rose from zero to **0.002 testnet AE**.
