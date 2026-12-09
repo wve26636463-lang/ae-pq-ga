@@ -1,0 +1,7 @@
+node_modules/
+tools-lib/
+__pycache__/
+.testwallet/
+*.db
+*.db-*
+*.ae-backup
