@@ -1,0 +1,56 @@
+{
+  "network": "ae_uat",
+  "independent_store": "separate service and rollback-excluded directory on the same Windows host",
+  "transactions": {
+    "fund": {
+      "hash": "th_fZb8ScWGDMDCihbb8uijjdZo2EBuDWdUuJuxH7FYLJwTqkHao",
+      "block_hash": "mh_oqmusM8a47xYYX2JjE4wE2MdbenTrqqrT3Tzhgby9AtpnShMA",
+      "block_height": 1323745,
+      "fee": 1000000000000000
+    },
+    "attach": {
+      "hash": "th_vZibQC26XZWBPZFgG137qrFfGYRn8JoR7cHfBEoX6FBSrJDcm",
+      "block_hash": "mh_RsB7uM7n1etE7MWvNfHAYp1nz5xETR99UE3BnG9GUZENnEg3h",
+      "block_height": 1323745,
+      "gas_used": 723,
+      "gas_price": 30000000000,
+      "return_type": "ok",
+      "fee": 10000000000000000
+    },
+    "rotate": {
+      "hash": "th_btcfSBhXqJrEq9TKM5yKh8dWcgwNFSVBgb1mkdYX8N49YcJyz",
+      "block_hash": "mh_hdishJi5gacT14Rt191aY8qBSQ3f5CeDQzEJjhArXPXkMdVyo",
+      "block_height": 1323746,
+      "gas_used": 306078,
+      "gas_price": 30000000000,
+      "return_type": "ok",
+      "fee": 8177400000000000
+    },
+    "approve": {
+      "hash": "th_LPFdNb5qNREEFedU2Hf8cLEXFAt9AcEDTW7HhWEvc35aM4KQ8",
+      "block_hash": "mh_UvtPaWdoVBCvYC9nhW1Mjh5RoUSQV7fQmqDvKscNZvnXpqXKm",
+      "block_height": 1323746,
+      "gas_used": 306545,
+      "gas_price": 30000000000,
+      "return_type": "ok",
+      "fee": 8169000000000000
+    },
+    "meta": {
+      "hash": "th_grxGD9AuRsLisrT2qbAgTtoe7gVToaBasssH5WWbjQaFSMLtm",
+      "block_hash": "mh_6aaPuTJijoNYVAN24LtfzetKW7L4d6yckzUfhDCxc2ZSfaLtm",
+      "block_height": 1323746,
+      "gas_used": 8607,
+      "gas_price": 30000000000,
+      "return_type": "ok",
+      "inner_object": {
+        "tx_info": "spend_tx"
+      },
+      "fee": 2295000000000000,
+      "inner_fee": 506400000000000
+    }
+  },
+  "ga": "ak_22FDVAViqtPfYt3DZxWLvR7YyxzyfMPHrSPjT757mdcyCYvtez",
+  "recipient": "ak_efzE3FDtWb1MwMxFNCLxVKeE1v9Z9VF8LSmHfyAbHmZcDrLak",
+  "balance_before": 0,
+  "balance_after": 1000000000000000
+}

@@ -1,0 +1,6 @@
+{
+  "failure": "Injected connection failure before rotation POST",
+  "resume": "Contract call confirmed th_2jVBDCuwUABDmwV7aDbNryf5qJg8MzQt2K6Z759cn3AQLDXALa 1323748 302456",
+  "repeat": "Contract call confirmed th_2jVBDCuwUABDmwV7aDbNryf5qJg8MzQt2K6Z759cn3AQLDXALa 1323748 302456",
+  "policy": "{\r\n  address: 'ak_22FDVAViqtPfYt3DZxWLvR7YyxzyfMPHrSPjT757mdcyCYvtez',\r\n  epoch: '2',\r\n  sequence: '1',\r\n  remaining: 32,\r\n  reserveForRotation: 2,\r\n  rotateSoon: false,\r\n  pendingApproval: false\r\n}"
+}
