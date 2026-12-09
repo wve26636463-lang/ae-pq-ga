@@ -1,0 +1,8 @@
+{
+  "name": "ae-pq-ga",
+  "private": true,
+  "dependencies": {
+    "@aeternity/aepp-calldata": "1.10.0",
+    "@aeternity/aepp-sdk": "15.0.1"
+  }
+}
