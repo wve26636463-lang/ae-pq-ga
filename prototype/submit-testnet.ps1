@@ -7,9 +7,16 @@ function Read-Node($route) {
     $json | ConvertFrom-Json
 }
 if ((Read-Node 'status').network_id -ne 'ae_uat') { throw 'Wrong network' }
+if ('attach' -in $Steps -or 'fund' -in $Steps) {
+    $base = if ($env:AE_WALLET_DIR) { $env:AE_WALLET_DIR } else { Join-Path $PSScriptRoot '.testwallet' }
+    node "$PSScriptRoot/attach-backup.cjs" (Join-Path $base 'attach.json')
+    if ($LASTEXITCODE -ne 0) { throw 'Funding and attach require a verified first-generation backup.' }
+}
 foreach ($step in $Steps) {
-    $file = Join-Path $PSScriptRoot ".testwallet/$step.json"
-    $receipt = Join-Path $PSScriptRoot "$step-receipt.json"
+    $walletDir = if ($env:AE_WALLET_DIR) { $env:AE_WALLET_DIR } else { Join-Path $PSScriptRoot '.testwallet' }
+    $receiptDir = if ($env:AE_RECEIPT_DIR) { $env:AE_RECEIPT_DIR } else { $PSScriptRoot }
+    $file = Join-Path $walletDir "$step.json"
+    $receipt = Join-Path $receiptDir "$step-receipt.json"
     $reply = curl.exe --fail-with-body -sS --max-time 25 -H 'Content-Type: application/json' --data-binary "@$file" "$api/transactions"
     if ($LASTEXITCODE -ne 0) { throw "Submission failed for ${step}: $reply" }
     $txHash = ($reply | ConvertFrom-Json).tx_hash

@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const {execFileSync} = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
-const deps = require('node:module').createRequire(path.resolve(__dirname,'../../rpt-arena/package.json'));
+const deps = require('node:module').createRequire(path.resolve(__dirname,'../package.json'));
 const {AciContractCallEncoder} = deps('@aeternity/aepp-calldata');
 const read = name => JSON.parse(fs.readFileSync(path.join(__dirname,name+'.json')));
 const abi = new AciContractCallEncoder(read('LmsSpendGA.aci'));

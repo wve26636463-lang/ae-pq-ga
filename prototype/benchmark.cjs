@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
 const { createRequire } = require('node:module');
-const deps = createRequire(path.resolve(__dirname, '../../rpt-arena/package.json'));
+const deps = createRequire(path.resolve(__dirname, '../package.json'));
 const { AccountMemory, Tag, buildTx, buildAuthTxHash, decode, hash,
   defaultProtocolParameters, buildContractIdByContractTx } = deps('@aeternity/aepp-sdk');
 const { AciContractCallEncoder } = deps('@aeternity/aepp-calldata');
