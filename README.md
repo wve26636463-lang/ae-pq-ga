@@ -4,6 +4,10 @@ A pure Sophia prototype for post-quantum authorization of native æternity trans
 
 **Try it:** [Windows testnet Quickstart](QUICKSTART.md). To check the result without installing anything, start with the public testnet receipts below.
 
+## Latest testnet snapshot: v2 recovery
+
+The [v2 testnet snapshot](prototype/V2-REPAIRS.md) adds first-generation backup verification, an external signing-index witness, and emergency key rotation. Recovery from an empty wallet and payment under the successor key were tested on `ae_uat`. The two-device failure test and independent review of the new rotation protocol are still open. The current code and testnet tools are in `prototype/`; no sibling project is required. To run the original wallet, use the [historical Quickstart pinned to its commit](https://github.com/wve26636463-lang/ae-pq-ga/blob/695215436299e4a36cf003bdd75fd7ae48e9d581/QUICKSTART.md).
+
 ## Public testnet milestone
 
 A new Generalized Account (GA) sent **0.001 AE**, rotated its LMS key, and sent **another 0.001 AE from the same address**. Both transfers were included at key-block height **1,323,544**. The recorded recipient balance rose from zero to **0.002 testnet AE**.
