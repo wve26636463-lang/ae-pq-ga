@@ -4,4 +4,5 @@ __pycache__/
 .testwallet/
 *.db
 *.db-*
+.leaf-journal.db*
 *.ae-backup

@@ -11,12 +11,12 @@ names = (
     "wallet.cjs", "live.cjs", "testwallet.py", "leaf_authority.py", "portable_backup.py",
     "check-recovery.py", "expiry-trial.ps1", "recovery-trial.ps1", "submit-testnet.ps1", "pack-audit.py",
     "allocator-evidence.json", "recovery-evidence.json", "expiry-evidence.json", "rotation-retry-evidence.json",
-    ".gitignore", "V2-REPAIRS.md", "LmsSpendGA2.aes", "LmsSpendGA2.aeb", "LmsSpendGA2.aci.json",
+    "V2-REPAIRS.md", "LmsSpendGA2.aes", "LmsSpendGA2.aeb", "LmsSpendGA2.aci.json",
     "attach-backup.cjs", "succession.py", "check-wallet.cjs", "verify-v2.cjs",
     "v2-testnet-evidence.json", "v2-confirmations.json",
 )
 files = [prototype / name for name in names]
-files.extend(root / name for name in ("package.json", "package-lock.json", "LICENSE"))
+files.extend(root / name for name in (".gitignore", "package.json", "package-lock.json", "LICENSE"))
 destination = Path(sys.argv[1])
 contents = [(file.relative_to(root).as_posix(),file.read_bytes()) for file in files]
 checksums = "".join(f"{hashlib.sha256(content).hexdigest()}  {name}\n" for name,content in contents)
